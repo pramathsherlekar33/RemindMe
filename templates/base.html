@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RemindMe — Personal Reminder & Notification Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Wine Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">R</div>
+                <div>
+                    <h1>RemindMe</h1>
+                    <p>Personal Manager</p>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="{{ url_for('dashboard') }}" class="nav-item {{ 'active' if active_page == 'dashboard' else '' }}">
+                    <span>Dashboard</span>
+                </a>
+                <a href="{{ url_for('add_reminder') }}" class="nav-item {{ 'active' if active_page == 'add' else '' }}">
+                    <span>+ Add Reminder</span>
+                </a>
+                <div class="nav-divider">VIEWS</div>
+                <a href="{{ url_for('view_reminders', filter='all') }}" class="nav-item {{ 'active' if active_page == 'all' else '' }}">
+                    <span>All Reminders</span>
+                </a>
+                <a href="{{ url_for('view_reminders', filter='today') }}" class="nav-item {{ 'active' if active_page == 'today' else '' }}">
+                    <span>Due Today</span>
+                </a>
+                <a href="{{ url_for('view_reminders', filter='soon') }}" class="nav-item {{ 'active' if active_page == 'soon' else '' }}">
+                    <span>Next 3 Days</span>
+                </a>
+                <a href="{{ url_for('view_reminders', filter='upcoming') }}" class="nav-item {{ 'active' if active_page == 'upcoming' else '' }}">
+                    <span>Upcoming</span>
+                </a>
+                <a href="{{ url_for('view_reminders', filter='overdue') }}" class="nav-item {{ 'active' if active_page == 'overdue' else '' }}">
+                    <span>Overdue</span>
+                </a>
+                <a href="{{ url_for('view_reminders', filter='completed') }}" class="nav-item {{ 'active' if active_page == 'completed' else '' }}">
+                    <span>Completed</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="enable-notif-btn" class="notif-btn" type="button">
+                    Enable Browser Alerts
+                </button>
+                <p id="notif-status" class="notif-status">Checking alert permission...</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area (Milk Background) -->
+        <main class="main-content">
+            <!-- Top Header Bar with Search -->
+            <header class="topbar">
+                <form action="{{ url_for('view_reminders') }}" method="GET" class="search-form">
+                    <input type="text" name="q" placeholder="Search by title, category, or notes..." value="{{ search_query or '' }}">
+                    <button type="submit">Search</button>
+                </form>
+                <div class="topbar-date" id="live-clock"></div>
+            </header>
+
+            <!-- In-App Notification Banner (Populated by JavaScript) -->
+            <div id="in-app-toast-container" class="toast-container"></div>
+
+            <!-- Flask Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-messages">
+                        {% for category, message in messages %}
+                            <div class="flash-alert flash-{{ category }}">
+                                <span>{{ message }}</span>
+                                <button type="button" class="close-flash" onclick="this.parentElement.remove()">&times;</button>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <!-- Page-Specific Content Injected Here -->
+            <div class="page-body">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

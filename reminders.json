@@ -1,0 +1,32 @@
+[
+    {
+        "id": 1,
+        "title": "Test Exam",
+        "category": "Examinations",
+        "date": "2026-12-10",
+        "time": "10:00",
+        "priority": "High",
+        "notes": "Bring ID",
+        "completed": false
+    },
+    {
+        "id": 2,
+        "title": "Pay College Fee",
+        "category": "College fee payment dates",
+        "date": "2026-12-03",
+        "time": "23:59",
+        "priority": "High",
+        "notes": "Semester 5",
+        "completed": false
+    },
+    {
+        "id": 3,
+        "title": "Data Structures Assignment",
+        "category": "Assignment deadlines",
+        "date": "2026-12-05",
+        "time": "19:54",
+        "priority": "High",
+        "notes": "",
+        "completed": false
+    }
+]
